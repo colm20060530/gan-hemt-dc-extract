@@ -1,0 +1,1589 @@
+go atlas
+set show_plots = 1
+system if exist GaN_DC_Extract_Results ren GaN_DC_Extract_Results GaN_DC_Extract_Results_previous_%RANDOM%_%RANDOM%
+system mkdir GaN_DC_Extract_Results
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+save outf="GaN_DC_Extract_Results/hemt_equilibrium.str"
+solve vdrain=0.1
+solve vdrain=0.5
+solve vdrain=1.0
+solve vgate=-0.3 vstep=-0.3 vfinal=-6.0 name=gate
+log outf="GaN_DC_Extract_Results/hemt_transfer_vds1.log"
+solve vgate=-6.0
+save outf="GaN_DC_Extract_Results/hemt_transfer_vgsm6_vds1.str"
+solve vgate=-5.8 vstep=0.2 vfinal=0.0 name=gate
+log off
+save outf="GaN_DC_Extract_Results/hemt_transfer_vgs0_vds1.str"
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_0.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+save outf="GaN_DC_Extract_Results/hemt_vgs_0_vds1.str"
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+save outf="GaN_DC_Extract_Results/hemt_vgs_0_vds10.str"
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.25 vstep=-0.25 vfinal=-0.25 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m0p25.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.25 vstep=-0.25 vfinal=-0.5 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m0p5.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.25 vstep=-0.25 vfinal=-0.75 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m0p75.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.2 vstep=-0.2 vfinal=-1 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m1.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.25 vstep=-0.25 vfinal=-1.25 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m1p25.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.25 vstep=-0.25 vfinal=-1.5 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m1p5.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.25 vstep=-0.25 vfinal=-1.75 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m1p75.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.2 vstep=-0.2 vfinal=-2 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m2.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+solve vgate=-0.2 vstep=-0.2 vfinal=-6 name=gate
+log outf="GaN_DC_Extract_Results/hemt_output_vgs_m6.log"
+solve vdrain=0.0
+solve vdrain=0.1 vstep=0.1 vfinal=1.0 name=drain
+save outf="GaN_DC_Extract_Results/hemt_vgs_m6_vds1.str"
+solve vdrain=1.5 vstep=0.5 vfinal=10.0 name=drain
+log off
+save outf="GaN_DC_Extract_Results/hemt_vgs_m6_vds10.str"
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+load infile="GaN_DC_Extract_Results/hemt_vgs_m6_vds1.str" master
+solve previous
+method newton autonr trap maxtrap=10 tol.time=0.05 dt.max=8e-8
+log outf="GaN_DC_Extract_Results/gatepulse_vds1.log"
+solve vgate=0 ramptime=1e-8 dt=1e-9 tfinal=1e-8
+solve dt=2e-8 tfinal=2.1e-7
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+load infile="GaN_DC_Extract_Results/hemt_vgs_m6_vds1.str" master
+solve previous
+solve vdrain=1.5 vstep=0.5 vfinal=2 name=drain
+method newton autonr trap maxtrap=10 tol.time=0.05 dt.max=8e-8
+log outf="GaN_DC_Extract_Results/gatepulse_vds2.log"
+solve vgate=0 ramptime=1e-8 dt=1e-9 tfinal=1e-8
+solve dt=2e-8 tfinal=2.1e-7
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+load infile="GaN_DC_Extract_Results/hemt_vgs_m6_vds1.str" master
+solve previous
+solve vdrain=1.5 vstep=0.5 vfinal=4 name=drain
+method newton autonr trap maxtrap=10 tol.time=0.05 dt.max=8e-8
+log outf="GaN_DC_Extract_Results/gatepulse_vds4.log"
+solve vgate=0 ramptime=1e-8 dt=1e-9 tfinal=1e-8
+solve dt=2e-8 tfinal=2.1e-7
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+load infile="GaN_DC_Extract_Results/hemt_vgs_m6_vds10.str" master
+solve previous
+solve vdrain=9.5 vstep=-0.5 vfinal=6 name=drain
+method newton autonr trap maxtrap=10 tol.time=0.05 dt.max=8e-8
+log outf="GaN_DC_Extract_Results/gatepulse_vds6.log"
+solve vgate=0 ramptime=1e-8 dt=1e-9 tfinal=1e-8
+solve dt=2e-8 tfinal=2.1e-7
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+load infile="GaN_DC_Extract_Results/hemt_vgs_m6_vds10.str" master
+solve previous
+solve vdrain=9.5 vstep=-0.5 vfinal=8 name=drain
+method newton autonr trap maxtrap=10 tol.time=0.05 dt.max=8e-8
+log outf="GaN_DC_Extract_Results/gatepulse_vds8.log"
+solve vgate=0 ramptime=1e-8 dt=1e-9 tfinal=1e-8
+solve dt=2e-8 tfinal=2.1e-7
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+contact name=gate workfunction=5.0
+
+models srh fermi fldmob temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+solve init
+load infile="GaN_DC_Extract_Results/hemt_vgs_m6_vds10.str" master
+solve previous
+method newton autonr trap maxtrap=10 tol.time=0.05 dt.max=8e-8
+log outf="GaN_DC_Extract_Results/gatepulse_vds10.log"
+solve vgate=0 ramptime=1e-8 dt=1e-9 tfinal=1e-8
+solve dt=2e-8 tfinal=2.1e-7
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+material region=1 d.tunnel=3e-6
+material region=3 d.tunnel=3e-6
+contact name=gate workfunction=5.0 surf.rec
+
+models srh fermi fldmob ust ust.bl temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+method newton autonr trap maxtrap=10 itlimit=30 climit=1e-5 dvmax=3
+solve init
+load infile="GaN_DC_Extract_Results/hemt_vgs_m6_vds10.str" master
+log outf="GaN_DC_Extract_Results/gate_reverse_10_72.log"
+solve vdrain=10 vgate=-6
+solve vdrain=10.5 vstep=0.5 vfinal=72 name=drain
+save outf="GaN_DC_Extract_Results/gate_reverse_at_72.str"
+log off
+
+go atlas
+mesh width=1
+x.mesh location=0.00 spacing=0.10
+x.mesh location=0.50 spacing=0.060
+x.mesh location=1.50 spacing=0.045
+x.mesh location=2.00 spacing=0.045
+x.mesh location=4.00 spacing=0.060
+x.mesh location=4.50 spacing=0.10
+
+y.mesh location=0.000 spacing=0.045
+y.mesh location=0.100 spacing=0.002
+y.mesh location=0.120 spacing=0.001
+y.mesh location=0.150 spacing=0.003
+y.mesh location=0.220 spacing=0.015
+y.mesh location=0.420 spacing=0.050
+y.mesh location=1.120 spacing=0.005
+y.mesh location=3.120 spacing=0.200
+y.mesh location=11.120 spacing=0.800
+y.mesh location=51.120 spacing=4.000
+y.mesh location=151.120 spacing=12.000
+y.mesh location=501.120 spacing=40.000
+
+region num=1 material=AlGaN y.min=0.100 y.max=0.120 x.composition=0.25
+region num=2 material=nitride insulator y.min=0.000 y.max=0.100
+region num=3 material=GaN y.min=0.120 y.max=0.220 substrate
+region num=4 material=GaN y.min=0.220 y.max=1.120
+region num=5 material=4H-SiC y.min=1.120 y.max=501.120
+
+electrode num=1 name=source x.min=0.00 x.max=0.50 y.min=0.100 y.max=0.150
+electrode num=2 name=drain  x.min=4.00 x.max=4.50 y.min=0.100 y.max=0.150
+electrode num=3 name=gate   x.min=1.50 x.max=2.00 y.min=0.000 y.max=0.100
+doping uniform n.type concentration=1e15 region=3
+doping uniform n.type concentration=1e13 region=4
+doping trap acceptor e.level=1.0 concentration=1e+18 gaussian peak=1.0 characteristic=0.455 degen.fac=1 sign=1e-15 sigp=1e-15 region=4
+interface s.s charge=-1.6977e13 y.min=1.120 y.max=1.120
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=0.0 x.max=0.55 region=3
+doping n.type gaussian concentration=2.8e+18 characteristic=0.025 lat.char=0.10 peak=0.133 x.min=3.95 x.max=4.50 region=3
+material region=1 d.tunnel=3e-6
+material region=3 d.tunnel=3e-6
+contact name=gate workfunction=5.0 surf.rec
+
+models srh fermi fldmob ust ust.bl temp=300 print
+mobility albrct.n
+model polarization calc.strain polar.scale=0.8
+output con.band val.band charge polar.charge qss
+method newton trap maxtrap=12
+
+method newton autonr trap maxtrap=10 itlimit=30 climit=1e-5 dvmax=3
+solve init
+load infile="GaN_DC_Extract_Results/gate_reverse_at_72.str" master
+log outf="GaN_DC_Extract_Results/gate_reverse_72_182.log"
+solve vdrain=72 vgate=-6
+solve vdrain=74 vstep=2 vfinal=182 name=drain
+save outf="GaN_DC_Extract_Results/gate_reverse_at_182.str"
+log off
+
+go internal
+
+extract init infile="GaN_DC_Extract_Results/hemt_transfer_vds1.log"
+extract name="Vth_V" x.val from curve(v."gate",i."drain") where y.val=1e-6
+extract name="last_VGS" max(v."gate")
+set gm_peak = 0
+set gm_peak_gate = -6
+system >"GaN_DC_Extract_Results/DC_parameters.txt" echo(GaN HEMT DC results, width 1 um
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(Vth_V = $"Vth_V"
+system >"GaN_DC_Extract_Results/hemt_gm.log" echo(GaN HEMT transconductance at VDS = 1 V
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(29 2 2
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(Gate Voltage (V)
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(gm (mS/mm)
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-6.0
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-5.6
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-5.8 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -5.8
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-5.8
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-5.4
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-5.6 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -5.6
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-5.6
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-5.2
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-5.4 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -5.4
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-5.4
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-5.0
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-5.2 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -5.2
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-5.2
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-4.8
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-5.0 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -5.0
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-5.0
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-4.6
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-4.8 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -4.8
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-4.8
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-4.4
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-4.6 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -4.6
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-4.6
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-4.2
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-4.4 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -4.4
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-4.4
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-4.0
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-4.2 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -4.2
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-4.2
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-3.8
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-4.0 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -4.0
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-4.0
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-3.6
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-3.8 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -3.8
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-3.8
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-3.4
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-3.6 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -3.6
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-3.6
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-3.2
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-3.4 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -3.4
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-3.4
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-3.0
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-3.2 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -3.2
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-3.2
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-2.8
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-3.0 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -3.0
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-3.0
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-2.6
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-2.8 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -2.8
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-2.8
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-2.4
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-2.6 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -2.6
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-2.6
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-2.2
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-2.4 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -2.4
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-2.4
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-2.0
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-2.2 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -2.2
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-2.2
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-1.8
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-2.0 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -2.0
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-2.0
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-1.6
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-1.8 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -1.8
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-1.8
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-1.4
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-1.6 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -1.6
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-1.6
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-1.2
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-1.4 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -1.4
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-1.4
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-1.0
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-1.2 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -1.2
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-1.2
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-0.8
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-1.0 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -1.0
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-1.0
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-0.6
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-0.8 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -0.8
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-0.8
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-0.4
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-0.6 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -0.6
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-0.6
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=-0.2
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-0.4 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -0.4
+if.end
+extract name="Id_left" y.val from curve(v."gate",i."drain") where x.val=-0.4
+extract name="Id_right" y.val from curve(v."gate",i."drain") where x.val=$"last_VGS"
+extract name="gm_mS_per_mm" ($"Id_right"-$"Id_left")*1e6/0.4
+system >>"GaN_DC_Extract_Results/hemt_gm.log" echo(-0.2 $"gm_mS_per_mm"
+if cond = ($"gm_mS_per_mm" > $gm_peak)
+set gm_peak = $"gm_mS_per_mm"
+set gm_peak_gate = -0.2
+if.end
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(gm_peak_mS_per_mm = $gm_peak
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(gm_peak_VGS_V = $gm_peak_gate
+
+system >"GaN_DC_Extract_Results/hemt_ron.log" echo(GaN HEMT on-resistance from VDS = 0 to 0.2 V
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(9 2 2
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(Gate Voltage (V)
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(Ron (ohm mm)
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m2.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-2 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m1p75.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-1.75 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m1p5.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-1.5 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m1p25.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-1.25 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m1.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-1 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m0p75.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-0.75 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m0p5.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-0.5 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_m0p25.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(-0.25 $"Ron_ohm_mm"
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_0.log"
+extract name="Id_0V" y.val from curve(v."drain",i."drain") where x.val=0
+extract name="Id_0p2V" y.val from curve(v."drain",i."drain") where x.val=0.2
+extract name="Ron_ohm_mm" 0.0002/($"Id_0p2V"-$"Id_0V")
+system >>"GaN_DC_Extract_Results/hemt_ron.log" echo(0 $"Ron_ohm_mm"
+extract name="Idsat_A_per_mm" 1000*y.val from curve(v."drain",i."drain") where x.val=10
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(Ron_at_VGS0_ohm_mm = $"Ron_ohm_mm"
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(Idsat_A_per_mm_at_VGS0_VDS10 = $"Idsat_A_per_mm"
+
+system >"GaN_DC_Extract_Results/pulse_dc.log" echo(Static output at VGS = 0 V
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(6 2 2
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(Drain Voltage (V)
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(Drain Current (mA/mm)
+system >"GaN_DC_Extract_Results/pulse_iv.log" echo(GaN HEMT pulsed I-V sampled at 210 ns
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(6 2 2
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(Drain Voltage (V)
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(Drain Current (mA/mm)
+system >"GaN_DC_Extract_Results/pulse_collapse.log" echo(Pulse current reduction relative to static I-V
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(6 2 2
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(Drain Voltage (V)
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(Current reduction (%)
+extract init infile="GaN_DC_Extract_Results/hemt_output_vgs_0.log"
+extract name="static_1" y.val from curve(v."drain",1e6*i."drain") where x.val=1
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(1 $"static_1"
+extract name="static_2" y.val from curve(v."drain",1e6*i."drain") where x.val=2
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(2 $"static_2"
+extract name="static_4" y.val from curve(v."drain",1e6*i."drain") where x.val=4
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(4 $"static_4"
+extract name="static_6" y.val from curve(v."drain",1e6*i."drain") where x.val=6
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(6 $"static_6"
+extract name="static_8" y.val from curve(v."drain",1e6*i."drain") where x.val=8
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(8 $"static_8"
+extract name="static_10" y.val from curve(v."drain",1e6*i."drain") where x.val=10
+system >>"GaN_DC_Extract_Results/pulse_dc.log" echo(10 $"static_10"
+extract init infile="GaN_DC_Extract_Results/gatepulse_vds1.log"
+extract name="pulse_210ns" y.val from curve(time,1e6*i."drain") where x.val=2.1e-7
+extract name="pulse_delta_percent" 100*($"static_1"-$"pulse_210ns")/$"static_1"
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(1 $"pulse_210ns"
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(1 $"pulse_delta_percent"
+extract init infile="GaN_DC_Extract_Results/gatepulse_vds2.log"
+extract name="pulse_210ns" y.val from curve(time,1e6*i."drain") where x.val=2.1e-7
+extract name="pulse_delta_percent" 100*($"static_2"-$"pulse_210ns")/$"static_2"
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(2 $"pulse_210ns"
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(2 $"pulse_delta_percent"
+extract init infile="GaN_DC_Extract_Results/gatepulse_vds4.log"
+extract name="pulse_210ns" y.val from curve(time,1e6*i."drain") where x.val=2.1e-7
+extract name="pulse_delta_percent" 100*($"static_4"-$"pulse_210ns")/$"static_4"
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(4 $"pulse_210ns"
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(4 $"pulse_delta_percent"
+extract init infile="GaN_DC_Extract_Results/gatepulse_vds6.log"
+extract name="pulse_210ns" y.val from curve(time,1e6*i."drain") where x.val=2.1e-7
+extract name="pulse_delta_percent" 100*($"static_6"-$"pulse_210ns")/$"static_6"
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(6 $"pulse_210ns"
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(6 $"pulse_delta_percent"
+extract init infile="GaN_DC_Extract_Results/gatepulse_vds8.log"
+extract name="pulse_210ns" y.val from curve(time,1e6*i."drain") where x.val=2.1e-7
+extract name="pulse_delta_percent" 100*($"static_8"-$"pulse_210ns")/$"static_8"
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(8 $"pulse_210ns"
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(8 $"pulse_delta_percent"
+extract init infile="GaN_DC_Extract_Results/gatepulse_vds10.log"
+extract name="pulse_210ns" y.val from curve(time,1e6*i."drain") where x.val=2.1e-7
+extract name="pulse_delta_percent" 100*($"static_10"-$"pulse_210ns")/$"static_10"
+system >>"GaN_DC_Extract_Results/pulse_iv.log" echo(10 $"pulse_210ns"
+system >>"GaN_DC_Extract_Results/pulse_collapse.log" echo(10 $"pulse_delta_percent"
+
+set vbr_found = 0
+extract init infile="GaN_DC_Extract_Results/gate_reverse_10_72.log"
+extract name="reverse_min_V" min(v."drain"-v."gate")
+extract name="reverse_max_V" max(v."drain"-v."gate")
+extract name="reverse_min_mA_mm" min(abs(i."gate"))*1e6
+extract name="reverse_peak_mA_mm" max(abs(i."gate"))*1e6
+extract name="reverse_trace" curve(v."drain"-v."gate",abs(i."gate")*1e6) outfile="GaN_DC_Extract_Results/reverse_10_72.dat"
+if cond = ($vbr_found = 0)
+if cond = ($"reverse_min_mA_mm" < 1)
+if cond = ($"reverse_peak_mA_mm" >= 1)
+extract name="VBR_V" x.val from curve(v."drain"-v."gate",abs(i."gate")*1e6) where y.val=1
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(VBR_V_at_1mA_per_mm = $"VBR_V"
+set vbr_found = 1
+if.end
+if.end
+if.end
+set lower_VDG = $"reverse_min_V"
+set join_VDG = $"reverse_max_V"
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(Segment_10_72_peak_gate_mA_per_mm = $"reverse_peak_mA_mm"
+extract init infile="GaN_DC_Extract_Results/gate_reverse_72_182.log"
+extract name="reverse_min_V" min(v."drain"-v."gate")
+extract name="reverse_max_V" max(v."drain"-v."gate")
+extract name="reverse_min_mA_mm" min(abs(i."gate"))*1e6
+extract name="reverse_peak_mA_mm" max(abs(i."gate"))*1e6
+extract name="reverse_trace" curve(v."drain"-v."gate",abs(i."gate")*1e6) outfile="GaN_DC_Extract_Results/reverse_72_182.dat"
+if cond = ($vbr_found = 0)
+if cond = ($"reverse_min_mA_mm" < 1)
+if cond = ($"reverse_peak_mA_mm" >= 1)
+extract name="VBR_V" x.val from curve(v."drain"-v."gate",abs(i."gate")*1e6) where y.val=1
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(VBR_V_at_1mA_per_mm = $"VBR_V"
+set vbr_found = 1
+if.end
+if.end
+if.end
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(Segment_72_182_peak_gate_mA_per_mm = $"reverse_peak_mA_mm"
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(Highest_scanned_VDG_V = $"reverse_max_V"
+if cond = ($vbr_found = 0)
+system >>"GaN_DC_Extract_Results/DC_parameters.txt" echo(VBR criterion of 1 mA/mm not reached within this sweep.
+if.end
+system >"GaN_DC_Extract_Results/reverse_points.txt" (for /f "skip=4 tokens=1,2" %A in (GaN_DC_Extract_Results/reverse_10_72.dat) do @if not "%A"=="$join_VDG" echo %A %B)
+system >>"GaN_DC_Extract_Results/reverse_points.txt" (for /f "skip=4 tokens=1,2" %A in (GaN_DC_Extract_Results/reverse_72_182.dat) do @echo %A %B)
+system >"GaN_DC_Extract_Results/breakdown_gate_UST.log" echo(Dark Schottky tunneling reverse sweep
+system >>"GaN_DC_Extract_Results/breakdown_gate_UST.log" (for /f %N in ('find /c /v "" ^< "GaN_DC_Extract_Results/reverse_points.txt"') do @echo %N 2 2)
+system >>"GaN_DC_Extract_Results/breakdown_gate_UST.log" echo(Gate-drain reverse bias VDG (V)
+system >>"GaN_DC_Extract_Results/breakdown_gate_UST.log" echo(abs gate current (mA/mm)
+system >>"GaN_DC_Extract_Results/breakdown_gate_UST.log" (for /f "tokens=1,2" %A in (GaN_DC_Extract_Results/reverse_points.txt) do @echo %A %B)
+system >"GaN_DC_Extract_Results/threshold_1mA_per_mm.log" echo(Gate current criterion, 1 mA/mm
+system >>"GaN_DC_Extract_Results/threshold_1mA_per_mm.log" echo(2 2 2
+system >>"GaN_DC_Extract_Results/threshold_1mA_per_mm.log" echo(Gate-drain reverse bias VDG (V)
+system >>"GaN_DC_Extract_Results/threshold_1mA_per_mm.log" echo(abs gate current (mA/mm)
+system >>"GaN_DC_Extract_Results/threshold_1mA_per_mm.log" echo($lower_VDG 1
+system >>"GaN_DC_Extract_Results/threshold_1mA_per_mm.log" echo($"reverse_max_V" 1
+
+system >"GaN_DC_Extract_Results/structure_surface.set" echo(# TPCS version: 8
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(select 1
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show mesh off
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show edges on
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show materials on
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show contours off
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show electrodes on
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(draw 1
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(key regions at 1
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(key apply
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(title main "AlGaN/GaN HEMT Surface Layers"
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(title sub auto
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show xaxis on
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show yaxis on
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show label xaxis on
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(show label yaxis on
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(range xaxis -0.15, 4.65 increment 0.5,4
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(range yaxis -0.02, 0.32 increment 0.05,4
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(label xaxis "Position x (um)"
+system >>"GaN_DC_Extract_Results/structure_surface.set" echo(label yaxis "Depth y (um)"
+system >"GaN_DC_Extract_Results/structure_buffer.set" echo(# TPCS version: 8
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(select 1
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show mesh off
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show edges on
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show materials on
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show contours off
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show electrodes on
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(draw 1
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(key regions at 4
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(key apply
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(title main "AlGaN/GaN HEMT Cross Section"
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(title sub auto
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show xaxis on
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show yaxis on
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show label xaxis on
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(show label yaxis on
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(range xaxis -0.15, 4.65 increment 0.5,4
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(range yaxis -0.10, 1.40 increment 0.2,4
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(label xaxis "Position x (um)"
+system >>"GaN_DC_Extract_Results/structure_buffer.set" echo(label yaxis "Depth y (um)"
+system >"GaN_DC_Extract_Results/transfer.set" echo(# TPCS version: 8
+system >>"GaN_DC_Extract_Results/transfer.set" echo(# Single HEMT output curve.
+system >>"GaN_DC_Extract_Results/transfer.set" echo(select 1
+system >>"GaN_DC_Extract_Results/transfer.set" echo(show points off
+system >>"GaN_DC_Extract_Results/transfer.set" echo(show lines on
+system >>"GaN_DC_Extract_Results/transfer.set" echo(xygraph type 0 convert 0
+system >>"GaN_DC_Extract_Results/transfer.set" echo(xygraph yaxis scale linear
+system >>"GaN_DC_Extract_Results/transfer.set" echo(xygraph xaxis "Gate Voltage" linear
+system >>"GaN_DC_Extract_Results/transfer.set" echo(xygraph yaxis none
+system >>"GaN_DC_Extract_Results/transfer.set" echo(xygraph yaxis "Drain Current" linear
+system >>"GaN_DC_Extract_Results/transfer.set" echo(key electrical at 0
+system >>"GaN_DC_Extract_Results/transfer.set" echo(key overlay at 0
+system >>"GaN_DC_Extract_Results/transfer.set" echo(key apply
+system >>"GaN_DC_Extract_Results/transfer.set" echo(title main "AlGaN/GaN HEMT Transfer Characteristic"
+system >>"GaN_DC_Extract_Results/transfer.set" echo(title sub "Vds = 1 V at 300 K"
+system >>"GaN_DC_Extract_Results/transfer.set" echo(show xaxis on
+system >>"GaN_DC_Extract_Results/transfer.set" echo(show yaxis on
+system >>"GaN_DC_Extract_Results/transfer.set" echo(show label xaxis on
+system >>"GaN_DC_Extract_Results/transfer.set" echo(show label yaxis on
+system >>"GaN_DC_Extract_Results/transfer.set" echo(range xaxis auto
+system >>"GaN_DC_Extract_Results/transfer.set" echo(range yaxis auto
+system >>"GaN_DC_Extract_Results/transfer.set" echo(label xaxis "Gate Voltage (V)"
+system >>"GaN_DC_Extract_Results/transfer.set" echo(label yaxis "Drain Current (A)"
+system >"GaN_DC_Extract_Results/output.set" echo(# TPCS version: 8
+system >>"GaN_DC_Extract_Results/output.set" echo(# Base HEMT output characteristics.
+system >>"GaN_DC_Extract_Results/output.set" echo(sequence size 10
+system >>"GaN_DC_Extract_Results/output.set" echo(select 1
+system >>"GaN_DC_Extract_Results/output.set" echo(show points off
+system >>"GaN_DC_Extract_Results/output.set" echo(show lines on
+system >>"GaN_DC_Extract_Results/output.set" echo(xygraph type 0 convert 0
+system >>"GaN_DC_Extract_Results/output.set" echo(xygraph yaxis scale linear
+system >>"GaN_DC_Extract_Results/output.set" echo(xygraph xaxis "Drain Voltage" linear
+system >>"GaN_DC_Extract_Results/output.set" echo(xygraph yaxis none
+system >>"GaN_DC_Extract_Results/output.set" echo(xygraph yaxis "Drain Current" linear
+system >>"GaN_DC_Extract_Results/output.set" echo(key electrical at 0
+system >>"GaN_DC_Extract_Results/output.set" echo(key overlay at 1
+system >>"GaN_DC_Extract_Results/output.set" echo(key apply
+system >>"GaN_DC_Extract_Results/output.set" echo(title main "AlGaN/GaN HEMT Output Characteristics"
+system >>"GaN_DC_Extract_Results/output.set" echo(title sub "Output iteration 05 at 300 K"
+system >>"GaN_DC_Extract_Results/output.set" echo(show xaxis on
+system >>"GaN_DC_Extract_Results/output.set" echo(show yaxis on
+system >>"GaN_DC_Extract_Results/output.set" echo(show label xaxis on
+system >>"GaN_DC_Extract_Results/output.set" echo(show label yaxis on
+system >>"GaN_DC_Extract_Results/output.set" echo(range xaxis auto
+system >>"GaN_DC_Extract_Results/output.set" echo(range yaxis auto
+system >>"GaN_DC_Extract_Results/output.set" echo(label xaxis "Drain Voltage (V)"
+system >>"GaN_DC_Extract_Results/output.set" echo(label yaxis "Drain Current (A)"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 0 "Vgs = -6 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 1 "Vgs = -2 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 2 "Vgs = -1.75 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 3 "Vgs = -1.5 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 4 "Vgs = -1.25 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 5 "Vgs = -1 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 6 "Vgs = -0.75 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 7 "Vgs = -0.5 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 8 "Vgs = -0.25 V"
+system >>"GaN_DC_Extract_Results/output.set" echo(label overlay 9 "Vgs = 0 V"
+system >"GaN_DC_Extract_Results/pulse.set" echo(# TPCS version: 8
+system >>"GaN_DC_Extract_Results/pulse.set" echo(sequence size 2
+system >>"GaN_DC_Extract_Results/pulse.set" echo(select 1
+system >>"GaN_DC_Extract_Results/pulse.set" echo(show points on
+system >>"GaN_DC_Extract_Results/pulse.set" echo(show lines on
+system >>"GaN_DC_Extract_Results/pulse.set" echo(xygraph type 0 convert 0
+system >>"GaN_DC_Extract_Results/pulse.set" echo(xygraph yaxis scale linear
+system >>"GaN_DC_Extract_Results/pulse.set" echo(xygraph xaxis "Drain Voltage (V)" linear
+system >>"GaN_DC_Extract_Results/pulse.set" echo(xygraph yaxis none
+system >>"GaN_DC_Extract_Results/pulse.set" echo(xygraph yaxis "Drain Current (mA/mm)" linear
+system >>"GaN_DC_Extract_Results/pulse.set" echo(key electrical at 0
+system >>"GaN_DC_Extract_Results/pulse.set" echo(key overlay at 4
+system >>"GaN_DC_Extract_Results/pulse.set" echo(key apply
+system >>"GaN_DC_Extract_Results/pulse.set" echo(label overlay 0 "Static DC"
+system >>"GaN_DC_Extract_Results/pulse.set" echo(label overlay 1 "Gate pulse at 210 ns"
+system >>"GaN_DC_Extract_Results/pulse.set" echo(title main "GaN HEMT gate-pulsed I-V"
+system >>"GaN_DC_Extract_Results/pulse.set" echo(title sub "Sampled at VGS = 0 V with fixed drain voltage"
+system >>"GaN_DC_Extract_Results/pulse.set" echo(label xaxis "Drain Voltage (V)"
+system >>"GaN_DC_Extract_Results/pulse.set" echo(label yaxis "Drain Current (mA/mm)"
+system >"GaN_DC_Extract_Results/vbr.set" echo(# TPCS version: 8
+system >>"GaN_DC_Extract_Results/vbr.set" echo(sequence size 2
+system >>"GaN_DC_Extract_Results/vbr.set" echo(select 1
+system >>"GaN_DC_Extract_Results/vbr.set" echo(show points on
+system >>"GaN_DC_Extract_Results/vbr.set" echo(show lines on
+system >>"GaN_DC_Extract_Results/vbr.set" echo(xygraph type 0 convert 0
+system >>"GaN_DC_Extract_Results/vbr.set" echo(xygraph xaxis "Gate-drain reverse bias VDG (V)" linear
+system >>"GaN_DC_Extract_Results/vbr.set" echo(xygraph yaxis none
+system >>"GaN_DC_Extract_Results/vbr.set" echo(xygraph yaxis "abs gate current (mA/mm)" log
+system >>"GaN_DC_Extract_Results/vbr.set" echo(xygraph yaxis scale log
+system >>"GaN_DC_Extract_Results/vbr.set" echo(label xaxis "Gate-drain reverse bias VDG (V)"
+system >>"GaN_DC_Extract_Results/vbr.set" echo(label yaxis "abs gate current (mA/mm)"
+system >>"GaN_DC_Extract_Results/vbr.set" echo(key electrical at 0
+system >>"GaN_DC_Extract_Results/vbr.set" echo(key overlay at 2
+system >>"GaN_DC_Extract_Results/vbr.set" echo(key apply
+system >>"GaN_DC_Extract_Results/vbr.set" echo(label overlay 0 "Simulated gate current"
+system >>"GaN_DC_Extract_Results/vbr.set" echo(label overlay 1 "1 mA/mm criterion"
+
+if cond = ($show_plots = 1)
+tonyplot GaN_DC_Extract_Results/hemt_equilibrium.str -set GaN_DC_Extract_Results/structure_surface.set
+tonyplot GaN_DC_Extract_Results/hemt_equilibrium.str -set GaN_DC_Extract_Results/structure_buffer.set
+tonyplot GaN_DC_Extract_Results/hemt_transfer_vds1.log -set GaN_DC_Extract_Results/transfer.set
+tonyplot -overlay GaN_DC_Extract_Results/hemt_output_vgs_m6.log GaN_DC_Extract_Results/hemt_output_vgs_m2.log GaN_DC_Extract_Results/hemt_output_vgs_m1p75.log GaN_DC_Extract_Results/hemt_output_vgs_m1p5.log GaN_DC_Extract_Results/hemt_output_vgs_m1p25.log GaN_DC_Extract_Results/hemt_output_vgs_m1.log GaN_DC_Extract_Results/hemt_output_vgs_m0p75.log GaN_DC_Extract_Results/hemt_output_vgs_m0p5.log GaN_DC_Extract_Results/hemt_output_vgs_m0p25.log GaN_DC_Extract_Results/hemt_output_vgs_0.log -set GaN_DC_Extract_Results/output.set
+tonyplot GaN_DC_Extract_Results/hemt_gm.log
+tonyplot GaN_DC_Extract_Results/hemt_ron.log
+tonyplot -overlay GaN_DC_Extract_Results/pulse_dc.log GaN_DC_Extract_Results/pulse_iv.log -set GaN_DC_Extract_Results/pulse.set
+tonyplot -power10 -overlay GaN_DC_Extract_Results/breakdown_gate_UST.log GaN_DC_Extract_Results/threshold_1mA_per_mm.log -set GaN_DC_Extract_Results/vbr.set
+if.end
+quit
